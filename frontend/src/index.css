@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --primary-400: #FFE600;
+    --primary-500: #FFD700;
+    --primary-600: #FFC700;
+    --zama-base: #191919; /* Deep Background */
+    --zama-card: #2E2E2E; /* Card Background */
+    --zama-border: #404040; /* Borders for dark mode */
+}
+
+@layer base {
+    body {
+        @apply bg-[#F9FAFB] dark:bg-zama-base text-gray-900 dark:text-white transition-colors duration-200;
+    }
+}
+
+@layer utilities {
+    .bg-primary-400 {
+        background-color: var(--primary-400);
+    }
+    
+    .bg-primary-500 {
+        background-color: var(--primary-500);
+    }
+    
+    .hover\:bg-primary-500:hover {
+        background-color: var(--primary-500);
+    }
+    
+    .text-primary-400 {
+        color: var(--primary-400);
+    }
+    
+    .text-primary-600 {
+        color: var(--primary-600);
+    }
+    
+    .dark .bg-zama-base {
+        background-color: var(--zama-base);
+    }
+    
+    .dark .bg-zama-card {
+        background-color: var(--zama-card);
+    }
+    
+    .dark .border-zama-border {
+        border-color: var(--zama-border);
+    }
+}
+
+/* Hide number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
